@@ -1,0 +1,80 @@
+<mxfile host="app.diagrams.net" agent="Copilot">
+  <diagram id="marketing-star-schema" name="Marketing Star Schema">
+    <mxGraphModel dx="2575" dy="1318" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2400" pageHeight="1550" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;" value="&lt;div style=&quot;font-family:Arial;font-size:30px;font-weight:bold;color:#17365D;&quot;&gt;Marketing Data Warehouse - Star Schema&lt;/div&gt;" vertex="1">
+          <mxGeometry height="42" width="1200" x="45" y="18" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;" value="&lt;div style=&quot;font-family:Arial;font-size:16px;font-weight:normal;color:#475569;&quot;&gt;Customer-level dataset | Fact_Sales grain: customer x category | Fact_Campaign_Engagement grain: customer x campaign&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="1510" x="45" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-dim" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCE6F1;strokeColor=#4472C4;fontColor=#17365D;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;" value="DIMENSION" vertex="1">
+          <mxGeometry height="38" width="170" x="1670" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-fact" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE4D6;strokeColor=#C65911;fontColor=#843C0C;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;" value="FACT" vertex="1">
+          <mxGeometry height="38" width="130" x="1860" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="dim-customer" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=0;overflow=hidden;strokeColor=#4472C4;fillColor=#DCE6F1;strokeWidth=2;" value="&lt;div style=&quot;font-family:Arial;border-bottom:1px solid #4472C4;background-color:#4472C4;color:#FFFFFF;font-size:19px;font-weight:bold;padding:9px 10px;&quot;&gt;Dim_Customer&lt;/div&gt;&lt;div style=&quot;font-family:Arial;background-color:#EDF3F8;color:#1F2937;font-size:15px;line-height:1.25;padding:6px 5px;&quot;&gt;&lt;div style=&quot;padding:2px 8px;&quot;&gt;&lt;b&gt;PK&lt;/b&gt; CustomerKey : INTEGER IDENTITY&lt;/div&gt;&lt;div style=&quot;padding:2px 8px;&quot;&gt;SourceCustomerID : INTEGER UNIQUE NOT NULL&lt;/div&gt;&lt;div style=&quot;padding:2px 8px;&quot;&gt;YearBirth : SMALLINT&lt;/div&gt;&lt;div style=&quot;padding:2px 8px;&quot;&gt;Education : VARCHAR(50)&lt;/div&gt;&lt;div style=&quot;padding:2px 8px;&quot;&gt;MaritalStatus : VARCHAR(50)&lt;/div&gt;&lt;div style=&quot;padding:2px 8px;&quot;&gt;Income : NUMERIC(12,2) NULL&lt;/div&gt;&lt;div style=&quot;padding:2px 8px;&quot;&gt;Kidhome : SMALLINT&lt;/div&gt;&lt;div style=&quot;padding:2px 8px;&quot;&gt;Teenhome : SMALLINT&lt;/div&gt;&lt;div style=&quot;padding:2px 8px;&quot;&gt;CustomerSince : DATE&lt;/div&gt;&lt;div style=&quot;padding:2px 8px;&quot;&gt;RecencyDays : SMALLINT&lt;/div&gt;&lt;div style=&quot;padding:2px 8px;&quot;&gt;WebVisitsLastMonth : SMALLINT&lt;/div&gt;&lt;div style=&quot;padding:2px 8px;&quot;&gt;NumDealsPurchases : SMALLINT&lt;/div&gt;&lt;div style=&quot;padding:2px 8px;&quot;&gt;NumWebPurchases : SMALLINT&lt;/div&gt;&lt;div style=&quot;padding:2px 8px;&quot;&gt;NumCatalogPurchases : SMALLINT&lt;/div&gt;&lt;div style=&quot;padding:2px 8px;&quot;&gt;NumStorePurchases : SMALLINT&lt;/div&gt;&lt;div style=&quot;padding:2px 8px;&quot;&gt;Complain : BOOLEAN&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="540" width="460" x="35" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="dim-product" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=0;overflow=hidden;strokeColor=#4472C4;fillColor=#DCE6F1;strokeWidth=2;" value="&lt;div style=&quot;font-family:Arial;border-bottom:1px solid #4472C4;background-color:#4472C4;color:#FFFFFF;font-size:19px;font-weight:bold;padding:9px 10px;&quot;&gt;Dim_Product&lt;/div&gt;&lt;div style=&quot;font-family:Arial;background-color:#EDF3F8;color:#1F2937;font-size:15px;line-height:1.25;padding:6px 5px;&quot;&gt;&lt;div style=&quot;padding:2px 8px;&quot;&gt;&lt;b&gt;PK&lt;/b&gt; ProductKey : INTEGER IDENTITY&lt;/div&gt;&lt;div style=&quot;padding:2px 8px;&quot;&gt;ProductCategory : VARCHAR(30) UNIQUE&lt;/div&gt;&lt;div style=&quot;padding:2px 8px;&quot;&gt;SourceColumn : VARCHAR(40) UNIQUE&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="240" width="440" x="1850" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="dim-time" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=0;overflow=hidden;strokeColor=#4472C4;fillColor=#DCE6F1;strokeWidth=2;" value="&lt;div style=&quot;font-family:Arial;border-bottom:1px solid #4472C4;background-color:#4472C4;color:#FFFFFF;font-size:19px;font-weight:bold;padding:9px 10px;&quot;&gt;Dim_Time&lt;/div&gt;&lt;div style=&quot;font-family:Arial;background-color:#EDF3F8;color:#1F2937;font-size:15px;line-height:1.25;padding:6px 5px;&quot;&gt;&lt;div style=&quot;padding:2px 8px;&quot;&gt;&lt;b&gt;PK&lt;/b&gt; TimeKey : INTEGER&lt;/div&gt;&lt;div style=&quot;padding:2px 8px;&quot;&gt;CalendarDate : DATE UNIQUE NULL&lt;/div&gt;&lt;div style=&quot;padding:2px 8px;&quot;&gt;CalendarYear : SMALLINT NULL&lt;/div&gt;&lt;div style=&quot;padding:2px 8px;&quot;&gt;Quarter : SMALLINT NULL&lt;/div&gt;&lt;div style=&quot;padding:2px 8px;&quot;&gt;Month : SMALLINT NULL&lt;/div&gt;&lt;div style=&quot;padding:2px 8px;&quot;&gt;DayOfMonth : SMALLINT NULL&lt;/div&gt;&lt;div style=&quot;padding:2px 8px;&quot;&gt;MonthName : VARCHAR(9) NULL&lt;/div&gt;&lt;div style=&quot;padding:2px 8px;&quot;&gt;IsUnknown : BOOLEAN NOT NULL&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="290" width="470" x="930" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="dim-promotion" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=0;overflow=hidden;strokeColor=#4472C4;fillColor=#DCE6F1;strokeWidth=2;" value="&lt;div style=&quot;font-family:Arial;border-bottom:1px solid #4472C4;background-color:#4472C4;color:#FFFFFF;font-size:19px;font-weight:bold;padding:9px 10px;&quot;&gt;Dim_Promotion&lt;/div&gt;&lt;div style=&quot;font-family:Arial;background-color:#EDF3F8;color:#1F2937;font-size:15px;line-height:1.25;padding:6px 5px;&quot;&gt;&lt;div style=&quot;padding:2px 8px;&quot;&gt;&lt;b&gt;PK&lt;/b&gt; PromotionKey : INTEGER&lt;/div&gt;&lt;div style=&quot;padding:2px 8px;&quot;&gt;PromotionCode : VARCHAR(30) UNIQUE&lt;/div&gt;&lt;div style=&quot;padding:2px 8px;&quot;&gt;PromotionName : VARCHAR(60)&lt;/div&gt;&lt;div style=&quot;padding:2px 8px;&quot;&gt;IsPlaceholder : BOOLEAN&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="250" width="460" x="35" y="1080" as="geometry" />
+        </mxCell>
+        <mxCell id="fact-sales" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=0;overflow=hidden;strokeColor=#C65911;fillColor=#FCE4D6;strokeWidth=2;" value="&lt;div style=&quot;font-family:Arial;border-bottom:1px solid #C65911;background-color:#C65911;color:#FFFFFF;font-size:19px;font-weight:bold;padding:9px 10px;&quot;&gt;Fact_Sales&lt;/div&gt;&lt;div style=&quot;font-family:Arial;background-color:#FFF1E8;color:#1F2937;font-size:15px;line-height:1.25;padding:6px 5px;&quot;&gt;&lt;div style=&quot;padding:2px 8px;&quot;&gt;&lt;b&gt;PK, FK&lt;/b&gt; CustomerKey : INTEGER&lt;/div&gt;&lt;div style=&quot;padding:2px 8px;&quot;&gt;&lt;b&gt;PK, FK&lt;/b&gt; ProductKey : INTEGER&lt;/div&gt;&lt;div style=&quot;padding:2px 8px;&quot;&gt;&lt;b&gt;PK, FK&lt;/b&gt; TimeKey : INTEGER (-1)&lt;/div&gt;&lt;div style=&quot;padding:2px 8px;&quot;&gt;&lt;b&gt;PK, FK&lt;/b&gt; PromotionKey : INTEGER (-1)&lt;/div&gt;&lt;div style=&quot;padding:2px 8px;&quot;&gt;&lt;b&gt;MEASURE&lt;/b&gt; SpendingAmount : NUMERIC(14,2)&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="255" width="600" x="850" y="475" as="geometry" />
+        </mxCell>
+        <mxCell id="fact-engagement" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=0;overflow=hidden;strokeColor=#C65911;fillColor=#FCE4D6;strokeWidth=2;" value="&lt;div style=&quot;font-family:Arial;border-bottom:1px solid #C65911;background-color:#C65911;color:#FFFFFF;font-size:19px;font-weight:bold;padding:9px 10px;&quot;&gt;Fact_Campaign_Engagement&lt;/div&gt;&lt;div style=&quot;font-family:Arial;background-color:#FFF1E8;color:#1F2937;font-size:15px;line-height:1.25;padding:6px 5px;&quot;&gt;&lt;div style=&quot;padding:2px 8px;&quot;&gt;&lt;b&gt;PK, FK&lt;/b&gt; CustomerKey : INTEGER&lt;/div&gt;&lt;div style=&quot;padding:2px 8px;&quot;&gt;&lt;b&gt;PK, FK&lt;/b&gt; PromotionKey : INTEGER (campaign 1-5)&lt;/div&gt;&lt;div style=&quot;padding:2px 8px;&quot;&gt;&lt;b&gt;PK, FK&lt;/b&gt; TimeKey : INTEGER (-1)&lt;/div&gt;&lt;div style=&quot;padding:2px 8px;&quot;&gt;&lt;b&gt;MEASURE / FLAG&lt;/b&gt; Accepted : SMALLINT (0 or 1)&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="230" width="600" x="850" y="1040" as="geometry" />
+        </mxCell>
+        <mxCell id="note" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;" value="&lt;div style=&quot;font-family:Arial;font-size:15px;font-weight:normal;color:#475569;&quot;&gt;TimeKey = -1 because sales and campaign event dates are unavailable. PromotionKey = -1 on Fact_Sales means spending is unattributed; it does not prove no promotion occurred.&lt;/div&gt;" vertex="1">
+          <mxGeometry height="42" width="2200" x="45" y="1410" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-time-sales" edge="1" parent="1" source="dim-time" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontColor=#1F2937;fontSize=14;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="fact-sales" value="1 : N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-product-sales" edge="1" parent="1" source="dim-product" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontColor=#1F2937;fontSize=14;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="fact-sales" value="1 : N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-customer-sales" edge="1" parent="1" source="dim-customer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontColor=#1F2937;fontSize=14;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.3;entryX=1;entryY=0.45;" target="fact-sales" value="1 : N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-time-engagement" edge="1" parent="1" source="dim-time" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontColor=#1F2937;fontSize=14;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0.5;entryY=1;" target="fact-engagement" value="1 : N">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2310" y="255" />
+              <mxPoint x="2310" y="1370" />
+              <mxPoint x="1150" y="1370" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-customer-engagement" edge="1" parent="1" source="dim-customer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontColor=#1F2937;fontSize=14;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" target="fact-engagement" value="1 : N">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2000" y="1155" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-promotion-sales" edge="1" parent="1" source="dim-promotion" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontColor=#1F2937;fontSize=14;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.1;entryX=0.5;entryY=1;" target="fact-sales" value="1 : N">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="640" y="1105" />
+              <mxPoint x="640" y="755" />
+              <mxPoint x="1150" y="755" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-promotion-engagement" edge="1" parent="1" source="dim-promotion" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontColor=#1F2937;fontSize=14;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.35;entryX=0;entryY=0.55;" target="fact-engagement" value="1 : N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
