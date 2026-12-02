@@ -1,0 +1,94 @@
+2026-12-01 19:35:07 | INFO     | ETL.main | ==========================================================
+2026-12-01 19:35:07 | INFO     | ETL.main | DÉMARRAGE DU PIPELINE ETL (reset=True)
+2026-12-01 19:35:07 | INFO     | ETL.main | ==========================================================
+2026-12-01 19:35:07 | WARNING  | ETL.main | Réinitialisation complète des schémas raw, cleaned et dimensions dwh...
+2026-12-01 19:35:07 | INFO     | ETL.main | Schémas recréés à neuf.
+2026-12-01 19:35:07 | INFO     | ETL.main | >>> Début étape : 1. Extraction & Chargement RAW
+2026-12-01 19:35:07 | INFO     | ETL.raw | Lecture du CSV brut : C:\Users\user\Desktop\3LIG 26-27\BI\BI-main\BI\data\marketing_campaign.csv
+2026-12-01 19:35:07 | INFO     | ETL.raw | Lignes lues depuis le CSV : 2240 | Colonnes : 29
+2026-12-01 19:35:09 | INFO     | ETL.raw | Chargement RAW terminé -> raw.marketing_campaign_raw (2240 lignes insérées)
+2026-12-01 19:35:09 | INFO     | ETL.main | <<< Fin étape : 1. Extraction & Chargement RAW (1.34s)
+2026-12-01 19:35:09 | INFO     | ETL.main | >>> Début étape : 2. Nettoyage & Standardisation CLEANED
+2026-12-01 19:35:09 | INFO     | ETL.cleaned | Lecture de la table brute : raw.marketing_campaign_raw
+2026-12-01 19:35:09 | INFO     | ETL.cleaned | [COMPTEUR ENTREE] Lignes lues depuis RAW : 2240
+2026-12-01 19:35:10 | INFO     | ETL.cleaned | Résumé nettoyage -> Entrée: 2240 | Doublons exacts: 0 | Doublons ID: 0 | Income NULL imputés: 24 | Income outliers: 1 | Year_Birth outliers: 3 | Lignes 'No Promotion': 1631 | [COMPTEUR SORTIE]: 2240
+2026-12-01 19:35:10 | INFO     | ETL.main | <<< Fin étape : 2. Nettoyage & Standardisation CLEANED (1.22s)
+2026-12-01 19:35:10 | INFO     | ETL.main | >>> Début étape : 3. Dimension Dim_Time
+2026-12-01 19:35:10 | INFO     | ETL.dim_time | Chargement Dim_Time terminé : 1461 jours (2012-01-01 -> 2015-12-31)
+2026-12-01 19:35:10 | INFO     | ETL.main | <<< Fin étape : 3. Dimension Dim_Time (0.44s)
+2026-12-01 19:35:10 | INFO     | ETL.main | >>> Début étape : 4. Dimension Dim_Product
+2026-12-01 19:35:11 | INFO     | ETL.dim_product | Chargement Dim_Product terminé : 6 catégories produits
+2026-12-01 19:35:11 | INFO     | ETL.main | <<< Fin étape : 4. Dimension Dim_Product (0.17s)
+2026-12-01 19:35:11 | INFO     | ETL.main | >>> Début étape : 5. Dimension Dim_Customer (SCD2)
+2026-12-01 19:35:11 | INFO     | ETL.dim_customer | Chargement Dim_Customer (SCD Type 2) terminé -> Sources: 2240 | Expirés: 0 | Insérés: 2240
+2026-12-01 19:35:11 | INFO     | ETL.main | <<< Fin étape : 5. Dimension Dim_Customer (SCD2) (0.39s)
+2026-12-01 19:35:11 | INFO     | ETL.main | >>> Début étape : 6. Dimension Dim_Promotion (SCD1)
+2026-12-01 19:35:11 | INFO     | ETL.dim_promotion | Chargement Dim_Promotion (SCD Type 1) terminé : 7 lignes (dont -1 = No Promotion)
+2026-12-01 19:35:11 | INFO     | ETL.main | <<< Fin étape : 6. Dimension Dim_Promotion (SCD1) (0.06s)
+2026-12-01 19:35:11 | INFO     | ETL.main | >>> Début étape : 7. Tables de Faits (Membre C)
+2026-12-01 19:35:11 | INFO     | ETL.main | Étape Faits ignorée pour l'instant (ETL/facts/load_facts.py non encore livré par Membre C).
+2026-12-01 19:35:11 | INFO     | ETL.main | <<< Fin étape : 7. Tables de Faits (Membre C) (0.00s)
+2026-12-01 19:35:11 | INFO     | ETL.main | PIPELINE ETL TERMINÉ AVEC SUCCÈS en 3.72s
+2026-12-01 20:27:59 | INFO     | ETL.main | ==========================================================
+2026-12-01 20:27:59 | INFO     | ETL.main | DÉMARRAGE DU PIPELINE ETL (reset=True)
+2026-12-01 20:27:59 | INFO     | ETL.main | ==========================================================
+2026-12-01 20:27:59 | WARNING  | ETL.main | Réinitialisation complète des schémas raw, cleaned et dimensions dwh...
+2026-12-01 20:27:59 | INFO     | ETL.main | Schémas recréés à neuf.
+2026-12-01 20:27:59 | INFO     | ETL.main | >>> Début étape : 1. Extraction & Chargement RAW
+2026-12-01 20:27:59 | INFO     | ETL.raw | Lecture du CSV brut : C:\Users\user\Desktop\3LIG 26-27\BI\BI-main\BI\data\marketing_campaign.csv
+2026-12-01 20:27:59 | INFO     | ETL.raw | Lignes lues depuis le CSV : 2240 | Colonnes : 29
+2026-12-01 20:28:00 | INFO     | ETL.raw | Chargement RAW terminé -> raw.marketing_campaign_raw (2240 lignes insérées)
+2026-12-01 20:28:00 | INFO     | ETL.main | <<< Fin étape : 1. Extraction & Chargement RAW (1.09s)
+2026-12-01 20:28:00 | INFO     | ETL.main | >>> Début étape : 2. Nettoyage & Standardisation CLEANED
+2026-12-01 20:28:00 | INFO     | ETL.cleaned | Lecture de la table brute : raw.marketing_campaign_raw
+2026-12-01 20:28:00 | INFO     | ETL.cleaned | [COMPTEUR ENTREE] Lignes lues depuis RAW : 2240
+2026-12-01 20:28:02 | INFO     | ETL.cleaned | Résumé nettoyage -> Entrée: 2240 | Doublons exacts: 0 | Doublons ID: 0 | Income NULL imputés: 24 | Income outliers: 1 | Year_Birth outliers: 3 | Lignes 'No Promotion': 1631 | [COMPTEUR SORTIE]: 2240
+2026-12-01 20:28:02 | INFO     | ETL.main | <<< Fin étape : 2. Nettoyage & Standardisation CLEANED (1.28s)
+2026-12-01 20:28:02 | INFO     | ETL.main | >>> Début étape : 3. Dimension Dim_Time
+2026-12-01 20:28:02 | INFO     | ETL.dim_time | Chargement Dim_Time terminé : 1461 jours (2012-01-01 -> 2015-12-31)
+2026-12-01 20:28:02 | INFO     | ETL.main | <<< Fin étape : 3. Dimension Dim_Time (0.34s)
+2026-12-01 20:28:02 | INFO     | ETL.main | >>> Début étape : 4. Dimension Dim_Product
+2026-12-01 20:28:02 | INFO     | ETL.dim_product | Chargement Dim_Product terminé : 6 catégories produits
+2026-12-01 20:28:02 | INFO     | ETL.main | <<< Fin étape : 4. Dimension Dim_Product (0.07s)
+2026-12-01 20:28:02 | INFO     | ETL.main | >>> Début étape : 5. Dimension Dim_Customer (SCD2)
+2026-12-01 20:28:03 | INFO     | ETL.dim_customer | Chargement Dim_Customer (SCD Type 2) terminé -> Sources: 2240 | Expirés: 0 | Insérés: 2240
+2026-12-01 20:28:03 | INFO     | ETL.main | <<< Fin étape : 5. Dimension Dim_Customer (SCD2) (0.49s)
+2026-12-01 20:28:03 | INFO     | ETL.main | >>> Début étape : 6. Dimension Dim_Promotion (SCD1)
+2026-12-01 20:28:03 | INFO     | ETL.dim_promotion | Chargement Dim_Promotion (SCD Type 1) terminé : 7 lignes (dont -1 = No Promotion)
+2026-12-01 20:28:03 | INFO     | ETL.main | <<< Fin étape : 6. Dimension Dim_Promotion (SCD1) (0.07s)
+2026-12-01 20:28:03 | INFO     | ETL.main | >>> Début étape : 7. Tables de Faits (Membre C)
+2026-12-01 20:28:03 | INFO     | ETL.main | Étape Faits ignorée pour l'instant (ETL/facts/load_facts.py non encore livré par Membre C).
+2026-12-01 20:28:03 | INFO     | ETL.main | <<< Fin étape : 7. Tables de Faits (Membre C) (0.00s)
+2026-12-01 20:28:03 | INFO     | ETL.main | PIPELINE ETL TERMINÉ AVEC SUCCÈS en 3.71s
+2026-12-01 21:09:01 | INFO     | ETL.main | ==========================================================
+2026-12-01 21:09:01 | INFO     | ETL.main | DÉMARRAGE DU PIPELINE ETL (reset=True)
+2026-12-01 21:09:01 | INFO     | ETL.main | ==========================================================
+2026-12-01 21:09:01 | INFO     | ETL.main | Structure DWH vérifiée via C:\Users\user\Desktop\3LIG 26-27\BI\BI-main\BI\SQL\create_dwh.sql
+2026-12-01 21:09:01 | WARNING  | ETL.main | Vidage complet des tables raw, cleaned et dwh...
+2026-12-01 21:09:01 | INFO     | ETL.main | Tables vidées et prêtes pour rechargement depuis zéro.
+2026-12-01 21:09:01 | INFO     | ETL.main | >>> Début étape : 1. Extraction & Chargement RAW
+2026-12-01 21:09:01 | INFO     | ETL.raw | Lecture du CSV brut : C:\Users\user\Desktop\3LIG 26-27\BI\BI-main\BI\data\marketing_campaign.csv
+2026-12-01 21:09:01 | INFO     | ETL.raw | Lignes lues depuis le CSV : 2240 | Colonnes : 29
+2026-12-01 21:09:02 | INFO     | ETL.raw | Chargement RAW terminé -> raw.marketing_campaign_raw (2240 lignes insérées)
+2026-12-01 21:09:02 | INFO     | ETL.main | <<< Fin étape : 1. Extraction & Chargement RAW (0.94s)
+2026-12-01 21:09:02 | INFO     | ETL.main | >>> Début étape : 2. Nettoyage & Standardisation CLEANED
+2026-12-01 21:09:02 | INFO     | ETL.cleaned | Lecture de la table brute : raw.marketing_campaign_raw
+2026-12-01 21:09:02 | INFO     | ETL.cleaned | [COMPTEUR ENTREE] Lignes lues depuis RAW : 2240
+2026-12-01 21:09:03 | INFO     | ETL.cleaned | Résumé nettoyage -> Entrée: 2240 | Doublons exacts: 0 | Doublons ID: 0 | Income NULL imputés: 24 | Income outliers: 1 | Year_Birth outliers: 3 | Lignes 'No Promotion': 1777 | [COMPTEUR SORTIE]: 2240
+2026-12-01 21:09:03 | INFO     | ETL.main | <<< Fin étape : 2. Nettoyage & Standardisation CLEANED (1.19s)
+2026-12-01 21:09:03 | INFO     | ETL.main | >>> Début étape : 3. Dimension Dim_Time
+2026-12-01 21:09:04 | INFO     | ETL.dim_time | Chargement Dim_Time terminé : 1462 lignes (dont -1 Inconnu)
+2026-12-01 21:09:04 | INFO     | ETL.main | <<< Fin étape : 3. Dimension Dim_Time (0.24s)
+2026-12-01 21:09:04 | INFO     | ETL.main | >>> Début étape : 4. Dimension Dim_Product
+2026-12-01 21:09:04 | INFO     | ETL.dim_product | Chargement Dim_Product terminé : 6 catégories produits
+2026-12-01 21:09:04 | INFO     | ETL.main | <<< Fin étape : 4. Dimension Dim_Product (0.05s)
+2026-12-01 21:09:04 | INFO     | ETL.main | >>> Début étape : 5. Dimension Dim_Customer (SCD1)
+2026-12-01 21:09:04 | INFO     | ETL.dim_customer | Chargement Dim_Customer (SCD Type 1) terminé : 2240 clients traités
+2026-12-01 21:09:04 | INFO     | ETL.main | <<< Fin étape : 5. Dimension Dim_Customer (SCD1) (0.55s)
+2026-12-01 21:09:04 | INFO     | ETL.main | >>> Début étape : 6. Dimension Dim_Promotion (SCD1)
+2026-12-01 21:09:04 | INFO     | ETL.dim_promotion | Chargement Dim_Promotion (SCD Type 1) terminé : 6 lignes (dont -1 = No Promotion)
+2026-12-01 21:09:04 | INFO     | ETL.main | <<< Fin étape : 6. Dimension Dim_Promotion (SCD1) (0.04s)
+2026-12-01 21:09:04 | INFO     | ETL.main | >>> Début étape : 7. Tables de Faits (Membre C)
+2026-12-01 21:09:04 | INFO     | ETL.main | Étape Faits ignorée pour l'instant (ETL/facts/load_facts.py non encore livré par Membre C).
+2026-12-01 21:09:04 | INFO     | ETL.main | <<< Fin étape : 7. Tables de Faits (Membre C) (0.00s)
+2026-12-01 21:09:04 | INFO     | ETL.main | PIPELINE ETL TERMINÉ AVEC SUCCÈS en 3.25s
