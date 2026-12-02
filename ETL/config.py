@@ -1,23 +1,26 @@
-# ETL/config.py
+
 import logging
 import os
 from pathlib import Path
+
+from dotenv import load_dotenv
 from sqlalchemy import create_engine, text
 
-# Chemins du projet
 ETL_DIR = Path(__file__).resolve().parent
 PROJECT_DIR = ETL_DIR.parent
+
+load_dotenv(PROJECT_DIR / ".env")
+
 DATA_FILE = PROJECT_DIR / "data" / "marketing_campaign.csv"
 LOG_DIR = PROJECT_DIR / "logs"
 LOG_FILE = LOG_DIR / "etl.log"
 
-# Paramètres PostgreSQL (à aligner avec Membre A ou variables d'environnement)
 DB_CONFIG = {
-    "host": os.getenv("BI_DB_HOST", "localhost"),
-    "port": os.getenv("BI_DB_PORT", "5432"),
-    "database": os.getenv("BI_DB_NAME", "bi_marketing"),
-    "user": os.getenv("BI_DB_USER", "postgres"),
-    "password": os.getenv("BI_DB_PASSWORD", "admin"),
+    "host": os.getenv("DB_HOST", "localhost"),
+    "port": os.getenv("DB_PORT", "5432"),
+    "database": os.getenv("DB_NAME", "bi_marketing"),
+    "user": os.getenv("DB_USER", "postgres"),
+    "password": os.getenv("DB_PASSWORD"),
 }
 
 SCHEMAS = {
@@ -28,9 +31,15 @@ SCHEMAS = {
 
 
 def get_database_url() -> str:
-    return (
-        f"postgresql+psycopg2://{DB_CONFIG['user']}:{DB_CONFIG['password']}"
-        f"@{DB_CONFIG['host']}:{DB_CONFIG['port']}/{DB_CONFIG['database']}"
+    from sqlalchemy.engine import URL
+
+    return URL.create(
+        "postgresql+psycopg2",
+        username=DB_CONFIG["user"],
+        password=DB_CONFIG["password"],
+        host=DB_CONFIG["host"],
+        port=int(DB_CONFIG["port"]),
+        database=DB_CONFIG["database"],
     )
 
 
@@ -39,16 +48,15 @@ def get_engine():
 
 
 def ensure_schemas(engine) -> None:
-    """Crée les 3 schémas raw, cleaned, dwh s'ils n'existent pas encore."""
     with engine.begin() as conn:
         for schema in SCHEMAS.values():
             conn.execute(text(f"CREATE SCHEMA IF NOT EXISTS {schema};"))
 
 
 def get_logger(name: str) -> logging.Logger:
-    """Logger partagé écrivant dans logs/etl.log et dans la console."""
     LOG_DIR.mkdir(parents=True, exist_ok=True)
     logger = logging.getLogger(name)
+
     if logger.handlers:
         return logger
 
@@ -66,4 +74,5 @@ def get_logger(name: str) -> logging.Logger:
 
     logger.addHandler(file_handler)
     logger.addHandler(stream_handler)
+
     return logger
